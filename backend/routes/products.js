@@ -4,17 +4,12 @@ const db = require("../utils/db");
 const { requireAdmin } = require("../middleware/auth");
 
 // GET /api/products?category=bras&search=lace&sort=price-asc&badge=Bestseller
-router.get("/", (req, res) => {
-  let products = db.getProducts();
+router.get("/", async (req, res) => {
+  let products = await db.getProducts();
   const { category, search, sort, badge, minPrice, maxPrice } = req.query;
 
-  if (category) {
-    products = products.filter((p) => p.category === category);
-  }
-
-  if (badge) {
-    products = products.filter((p) => p.badge === badge);
-  }
+  if (category) products = products.filter((p) => p.category === category);
+  if (badge) products = products.filter((p) => p.badge === badge);
 
   if (search) {
     const q = search.toLowerCase();
@@ -26,29 +21,20 @@ router.get("/", (req, res) => {
     );
   }
 
-  if (minPrice) {
-    products = products.filter((p) => p.price >= Number(minPrice));
-  }
-  if (maxPrice) {
-    products = products.filter((p) => p.price <= Number(maxPrice));
-  }
+  if (minPrice) products = products.filter((p) => p.price >= Number(minPrice));
+  if (maxPrice) products = products.filter((p) => p.price <= Number(maxPrice));
 
-  if (sort === "price-asc") {
-    products = [...products].sort((a, b) => a.price - b.price);
-  } else if (sort === "price-desc") {
-    products = [...products].sort((a, b) => b.price - a.price);
-  } else if (sort === "rating") {
-    products = [...products].sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  } else if (sort === "newest") {
-    products = [...products].sort((a, b) => b.id - a.id);
-  }
+  if (sort === "price-asc") products = [...products].sort((a, b) => a.price - b.price);
+  else if (sort === "price-desc") products = [...products].sort((a, b) => b.price - a.price);
+  else if (sort === "rating") products = [...products].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  else if (sort === "newest") products = [...products].sort((a, b) => b.id - a.id);
 
   res.json(products);
 });
 
 // GET /api/products/:id
-router.get("/:id", (req, res) => {
-  const products = db.getProducts();
+router.get("/:id", async (req, res) => {
+  const products = await db.getProducts();
   const product = products.find((p) => p.id === Number(req.params.id));
   if (!product) return res.status(404).json({ error: "Product not found" });
   res.json(product);
@@ -56,9 +42,9 @@ router.get("/:id", (req, res) => {
 
 // ---- Admin-only management ----
 
-// POST /api/products  (create)
-router.post("/", requireAdmin, (req, res) => {
-  const products = db.getProducts();
+// POST /api/products
+router.post("/", requireAdmin, async (req, res) => {
+  const products = await db.getProducts();
   const body = req.body || {};
 
   if (!body.name || !body.category || body.price == null) {
@@ -83,13 +69,13 @@ router.post("/", requireAdmin, (req, res) => {
   };
 
   products.push(newProduct);
-  db.saveProducts(products);
+  await db.saveProducts(products);
   res.status(201).json(newProduct);
 });
 
-// PUT /api/products/:id (update)
-router.put("/:id", requireAdmin, (req, res) => {
-  const products = db.getProducts();
+// PUT /api/products/:id
+router.put("/:id", requireAdmin, async (req, res) => {
+  const products = await db.getProducts();
   const idx = products.findIndex((p) => p.id === Number(req.params.id));
   if (idx === -1) return res.status(404).json({ error: "Product not found" });
 
@@ -114,18 +100,18 @@ router.put("/:id", requireAdmin, (req, res) => {
   };
 
   products[idx] = updated;
-  db.saveProducts(products);
+  await db.saveProducts(products);
   res.json(updated);
 });
 
 // DELETE /api/products/:id
-router.delete("/:id", requireAdmin, (req, res) => {
-  const products = db.getProducts();
+router.delete("/:id", requireAdmin, async (req, res) => {
+  const products = await db.getProducts();
   const idx = products.findIndex((p) => p.id === Number(req.params.id));
   if (idx === -1) return res.status(404).json({ error: "Product not found" });
 
   const [removed] = products.splice(idx, 1);
-  db.saveProducts(products);
+  await db.saveProducts(products);
   res.json({ success: true, removed });
 });
 

@@ -1,59 +1,123 @@
 /**
- * Tiny JSON-file "database".
+ * Data layer — MongoDB in production (Vercel), JSON-file fallback for local dev.
  *
- * This keeps the Liora storefront dependency-free and easy to inspect/back up —
- * everything lives in plain JSON files inside backend/data/.
+ * When MONGODB_URI is set the app uses MongoDB Atlas.
+ * When it is not set it falls back to the JSON files in backend/data/ so
+ * local development works out of the box without any database setup.
  *
- * If you outgrow this (high traffic, multiple admins editing at once, etc.)
- * the read/write functions below are the only place you'd need to change to
- * swap in a real database (MongoDB, PostgreSQL, MySQL, etc.) — every route
- * file calls into this module instead of touching files directly.
+ * MongoDB connections are cached at the module level so they survive across
+ * hot-reloads locally and across invocations within the same container on Vercel.
  */
+
 const fs = require("fs");
 const path = require("path");
+const { MongoClient } = require("mongodb");
 
+const USE_MONGO = !!process.env.MONGODB_URI;
 const DATA_DIR = path.join(__dirname, "..", "data");
 
-function filePath(name) {
-  return path.join(DATA_DIR, `${name}.json`);
-}
+/* ==========================================================================
+   JSON-file backend (local dev fallback)
+   ========================================================================== */
 
 function readJSON(name) {
-  const file = filePath(name);
+  const file = path.join(DATA_DIR, `${name}.json`);
   if (!fs.existsSync(file)) return [];
   const raw = fs.readFileSync(file, "utf-8").trim();
-  if (!raw) return [];
-  return JSON.parse(raw);
+  return raw ? JSON.parse(raw) : [];
 }
 
 function writeJSON(name, data) {
-  const file = filePath(name);
-  fs.writeFileSync(file, JSON.stringify(data, null, 2), "utf-8");
+  fs.writeFileSync(path.join(DATA_DIR, `${name}.json`), JSON.stringify(data, null, 2), "utf-8");
 }
 
-// ---- Products ----
-function getProducts() {
-  return readJSON("products");
-}
-function saveProducts(products) {
-  writeJSON("products", products);
+/* ==========================================================================
+   MongoDB backend (production)
+   ========================================================================== */
+
+let _client = null;
+let _db = null;
+
+async function getMongoDb() {
+  if (_db) return _db;
+
+  if (!_client) {
+    _client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
+    await _client.connect();
+  }
+
+  _db = _client.db("liora");
+  await seedIfEmpty(_db);
+  return _db;
 }
 
-// ---- Categories ----
-function getCategories() {
-  return readJSON("categories");
+async function seedIfEmpty(db) {
+  const count = await db.collection("products").countDocuments();
+  if (count > 0) return;
+  const products = require("../data/products.json");
+  const categories = require("../data/categories.json");
+  await db.collection("products").insertMany(products);
+  await db.collection("categories").insertMany(categories);
+  console.log("Seeded MongoDB with initial product and category data.");
 }
 
-// ---- Orders ----
-function getOrders() {
-  return readJSON("orders");
+/* ==========================================================================
+   Unified API — same function signatures whether using Mongo or JSON files
+   ========================================================================== */
+
+async function getProducts() {
+  if (!USE_MONGO) return readJSON("products");
+  const db = await getMongoDb();
+  return db.collection("products").find({}, { projection: { _id: 0 } }).toArray();
 }
-function saveOrders(orders) {
-  writeJSON("orders", orders);
+
+async function saveProducts(products) {
+  if (!USE_MONGO) {
+    writeJSON("products", products);
+    return;
+  }
+  const db = await getMongoDb();
+  if (!products.length) {
+    await db.collection("products").deleteMany({});
+    return;
+  }
+  const bulk = products.map((p) => ({
+    replaceOne: { filter: { id: p.id }, replacement: { ...p }, upsert: true },
+  }));
+  await db.collection("products").bulkWrite(bulk);
+  const ids = products.map((p) => p.id);
+  await db.collection("products").deleteMany({ id: { $nin: ids } });
 }
+
+async function getCategories() {
+  if (!USE_MONGO) return readJSON("categories");
+  const db = await getMongoDb();
+  return db.collection("categories").find({}, { projection: { _id: 0 } }).toArray();
+}
+
+async function getOrders() {
+  if (!USE_MONGO) return readJSON("orders");
+  const db = await getMongoDb();
+  return db.collection("orders").find({}, { projection: { _id: 0 } }).toArray();
+}
+
+async function saveOrders(orders) {
+  if (!USE_MONGO) {
+    writeJSON("orders", orders);
+    return;
+  }
+  const db = await getMongoDb();
+  if (!orders.length) return;
+  const bulk = orders.map((o) => ({
+    replaceOne: { filter: { id: o.id }, replacement: { ...o }, upsert: true },
+  }));
+  await db.collection("orders").bulkWrite(bulk);
+}
+
 function nextOrderId(orders) {
   return orders.reduce((max, o) => Math.max(max, o.id || 0), 0) + 1;
 }
+
 function nextOrderNumber(orders) {
   const year = new Date().getFullYear();
   const seq = orders.length + 1;

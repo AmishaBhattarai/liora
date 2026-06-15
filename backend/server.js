@@ -40,9 +40,15 @@ app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n  Liora server running:`);
-  console.log(`  → Storefront:  http://localhost:${PORT}`);
-  console.log(`  → Admin panel: http://localhost:${PORT}/admin/login.html`);
-  console.log(`  → API:         http://localhost:${PORT}/api/products\n`);
-});
+// Local development — only bind when run directly (not in Vercel serverless)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n  Liora server running:`);
+    console.log(`  → Storefront:  http://localhost:${PORT}`);
+    console.log(`  → Admin panel: http://localhost:${PORT}/admin/login.html`);
+    console.log(`  → API:         http://localhost:${PORT}/api/products\n`);
+  });
+}
+
+// Export for Vercel serverless
+module.exports = app;
