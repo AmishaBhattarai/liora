@@ -34,7 +34,7 @@ function initLoginPage() {
     if (!token) return;
     try {
       await LioraAPI.adminMe();
-      window.location.href = "/admin/dashboard.html";
+      window.location.href = "/admin/dashboard";
     } catch (err) {
       localStorage.removeItem(ADMIN_TOKEN_KEY);
     }
@@ -54,7 +54,7 @@ function initLoginPage() {
     try {
       const { token } = await LioraAPI.adminLogin(username, password);
       localStorage.setItem(ADMIN_TOKEN_KEY, token);
-      window.location.href = "/admin/dashboard.html";
+      window.location.href = "/admin/dashboard";
     } catch (err) {
       errorEl.textContent = err.message || "Invalid username or password.";
       errorEl.classList.add("show");
@@ -71,6 +71,8 @@ function initLoginPage() {
 let dashboardProducts = [];
 
 /* ---- Tabs ---- */
+const TAB_TITLES = { products: "Products", orders: "Orders", settings: "Settings" };
+
 function wireTabs() {
   const tabs = document.querySelectorAll(".admin-tab");
   const title = document.getElementById("dashboardTitle");
@@ -85,13 +87,8 @@ function wireTabs() {
       const target = document.getElementById(`${tab.dataset.tab}Panel`);
       if (target) target.classList.add("active");
 
-      if (tab.dataset.tab === "products") {
-        title.textContent = "Products";
-        addBtn.style.display = "";
-      } else {
-        title.textContent = "Orders";
-        addBtn.style.display = "none";
-      }
+      title.textContent = TAB_TITLES[tab.dataset.tab] || tab.dataset.tab;
+      addBtn.style.display = tab.dataset.tab === "products" ? "" : "none";
     });
   });
 }
@@ -102,7 +99,7 @@ function wireLogout() {
   if (!btn) return;
   btn.addEventListener("click", () => {
     localStorage.removeItem(ADMIN_TOKEN_KEY);
-    window.location.href = "/admin/login.html";
+    window.location.href = "/admin/login";
   });
 }
 
@@ -367,7 +364,7 @@ async function initDashboard() {
 
   const token = localStorage.getItem(ADMIN_TOKEN_KEY);
   if (!token) {
-    window.location.href = "/admin/login.html";
+    window.location.href = "/admin/login";
     return;
   }
 
@@ -375,15 +372,65 @@ async function initDashboard() {
     await LioraAPI.adminMe();
   } catch (err) {
     localStorage.removeItem(ADMIN_TOKEN_KEY);
-    window.location.href = "/admin/login.html";
+    window.location.href = "/admin/login";
     return;
   }
 
   wireTabs();
   wireLogout();
   wireProductModal();
+  wireSettingsForm();
 
-  await Promise.all([loadProducts(), loadOrders()]);
+  await Promise.all([loadProducts(), loadOrders(), loadSettings()]);
+}
+
+/* ==========================================================================
+   Settings
+   ========================================================================== */
+
+async function loadSettings() {
+  const panel = document.getElementById("settingsPanel");
+  if (!panel) return;
+  try {
+    const s = await LioraAPI.getSettings();
+    document.getElementById("settingEmail").value     = s.email     || "";
+    document.getElementById("settingPhone").value     = s.phone     || "";
+    document.getElementById("settingAddress").value   = s.address   || "";
+    document.getElementById("settingHours").value     = s.hours     || "";
+    document.getElementById("settingFacebook").value  = s.facebook  || "";
+    document.getElementById("settingInstagram").value = s.instagram || "";
+    document.getElementById("settingTiktok").value    = s.tiktok    || "";
+  } catch (e) {
+    // leave fields empty on error
+  }
+}
+
+function wireSettingsForm() {
+  const form = document.getElementById("settingsForm");
+  if (!form) return;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("saveSettingsBtn");
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+    try {
+      await LioraAPI.adminUpdateSettings({
+        email:     document.getElementById("settingEmail").value.trim(),
+        phone:     document.getElementById("settingPhone").value.trim(),
+        address:   document.getElementById("settingAddress").value.trim(),
+        hours:     document.getElementById("settingHours").value.trim(),
+        facebook:  document.getElementById("settingFacebook").value.trim(),
+        instagram: document.getElementById("settingInstagram").value.trim(),
+        tiktok:    document.getElementById("settingTiktok").value.trim(),
+      });
+      showToast("Settings saved successfully.");
+    } catch (err) {
+      showToast(err.message || "Failed to save settings.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save Settings";
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -56,9 +56,11 @@ async function seedIfEmpty(db) {
   if (count > 0) return;
   const products = require("../data/products.json");
   const categories = require("../data/categories.json");
+  const settings = require("../data/settings.json");
   await db.collection("products").insertMany(products);
   await db.collection("categories").insertMany(categories);
-  console.log("Seeded MongoDB with initial product and category data.");
+  await db.collection("settings").insertOne(settings);
+  console.log("Seeded MongoDB with initial product, category and settings data.");
 }
 
 /* ==========================================================================
@@ -114,6 +116,27 @@ async function saveOrders(orders) {
   await db.collection("orders").bulkWrite(bulk);
 }
 
+async function getSettings() {
+  if (!USE_MONGO) {
+    const file = path.join(DATA_DIR, "settings.json");
+    if (!fs.existsSync(file)) return {};
+    const raw = fs.readFileSync(file, "utf-8").trim();
+    return raw ? JSON.parse(raw) : {};
+  }
+  const db = await getMongoDb();
+  const doc = await db.collection("settings").findOne({}, { projection: { _id: 0 } });
+  return doc || {};
+}
+
+async function saveSettings(settings) {
+  if (!USE_MONGO) {
+    fs.writeFileSync(path.join(DATA_DIR, "settings.json"), JSON.stringify(settings, null, 2), "utf-8");
+    return;
+  }
+  const db = await getMongoDb();
+  await db.collection("settings").replaceOne({}, { ...settings }, { upsert: true });
+}
+
 function nextOrderId(orders) {
   return orders.reduce((max, o) => Math.max(max, o.id || 0), 0) + 1;
 }
@@ -130,6 +153,8 @@ module.exports = {
   getCategories,
   getOrders,
   saveOrders,
+  getSettings,
+  saveSettings,
   nextOrderId,
   nextOrderNumber,
 };

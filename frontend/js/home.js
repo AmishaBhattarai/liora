@@ -52,7 +52,7 @@ async function renderCategories() {
     el.innerHTML = categories
       .map(
         (cat) => `
-      <a class="category-card" href="/shop.html?category=${cat.slug}">
+      <a class="category-card" href="/shop?category=${cat.slug}">
         <div class="curve-frame">
           <img src="${productImageUrl(cat.image)}" alt="${cat.name}" loading="lazy" />
         </div>

@@ -66,8 +66,8 @@ function renderOrderSuccess(order) {
     </div>
 
     <div style="margin-top: 28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-      <a href="/shop.html" class="btn btn-primary">Continue Shopping</a>
-      <a href="/contact.html#track" class="btn btn-outline">Track Your Order</a>
+      <a href="/shop" class="btn btn-primary">Continue Shopping</a>
+      <a href="/contact#track" class="btn btn-outline">Track Your Order</a>
     </div>
   `;
 }
@@ -79,8 +79,8 @@ function renderOrderNotFound() {
     <h2>Order Not Found</h2>
     <p>We couldn't find an order matching that reference. If you just placed an order, please check your order number and try again, or contact us for help.</p>
     <div style="margin-top: 28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-      <a href="/shop.html" class="btn btn-primary">Continue Shopping</a>
-      <a href="/contact.html" class="btn btn-outline">Contact Us</a>
+      <a href="/shop" class="btn btn-primary">Continue Shopping</a>
+      <a href="/contact" class="btn btn-outline">Contact Us</a>
     </div>
   `;
 }

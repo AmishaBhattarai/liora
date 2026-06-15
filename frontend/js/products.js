@@ -2,7 +2,7 @@
    LIORA — Shop catalog logic
    Fetches all products + categories once, then filters/sorts/searches
    entirely client-side for instant interaction. State is synced with the
-   URL query string so links like /shop.html?category=plus-size work.
+   URL query string so links like /shop?category=plus-size work.
    ========================================================================== */
 
 let ALL_PRODUCTS = [];

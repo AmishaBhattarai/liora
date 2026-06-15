@@ -63,9 +63,9 @@ function curveDividerSVG(tone = "var(--gold)", flip = false) {
 
 const NAV_LINKS = [
   { href: "/", label: "Home", key: "home" },
-  { href: "/shop.html", label: "Shop", key: "shop" },
-  { href: "/about.html", label: "About", key: "about" },
-  { href: "/contact.html", label: "Contact", key: "contact" },
+  { href: "/shop", label: "Shop", key: "shop" },
+  { href: "/about", label: "About", key: "about" },
+  { href: "/contact", label: "Contact", key: "contact" },
 ];
 
 function headerHTML(active) {
@@ -88,7 +88,7 @@ function headerHTML(active) {
     <div class="nav-links">${links}</div>
     <div class="nav-actions">
       <button class="btn-icon" id="searchToggle" aria-label="Search">${ICONS.search}</button>
-      <a href="/cart.html" class="btn-icon cart-link" aria-label="Cart">
+      <a href="/cart" class="btn-icon cart-link" aria-label="Cart">
         ${ICONS.cart}
         <span class="cart-count">0</span>
       </a>
@@ -100,13 +100,20 @@ function headerHTML(active) {
     <div class="mobile-nav-panel">
       <button class="mobile-nav-close" aria-label="Close menu" id="navClose">${ICONS.close}</button>
       ${NAV_LINKS.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}
-      <a href="/cart.html">Cart</a>
+      <a href="/cart">Cart</a>
     </div>
   </div>`;
 }
 
-function footerHTML() {
+function footerHTML(s) {
   const year = new Date().getFullYear();
+  const fb    = (s && s.facebook)  || "#";
+  const ig    = (s && s.instagram) || "#";
+  const tt    = (s && s.tiktok)    || "#";
+  const addr  = (s && s.address)   || "Kathmandu, Nepal";
+  const phone = (s && s.phone)     ? `+977 ${s.phone}` : "";
+  const email = (s && s.email)     || "";
+  const hours = (s && s.hours)     || "";
   return `
   <div class="container">
     <div class="footer-grid">
@@ -119,39 +126,36 @@ function footerHTML() {
         </a>
         <p>Luxury that fits every curve. Thoughtfully designed bras, panties, plus-size essentials, night suits, honeymoon sets and slippers — delivered all over Nepal.</p>
         <div class="footer-social">
-          <a href="#" aria-label="Facebook">${ICONS.facebook}</a>
-          <a href="#" aria-label="Instagram">${ICONS.instagram}</a>
-          <a href="#" aria-label="TikTok">${ICONS.tiktok}</a>
+          <a href="${fb}" aria-label="Facebook" target="_blank" rel="noopener">${ICONS.facebook}</a>
+          <a href="${ig}" aria-label="Instagram" target="_blank" rel="noopener">${ICONS.instagram}</a>
+          <a href="${tt}" aria-label="TikTok" target="_blank" rel="noopener">${ICONS.tiktok}</a>
         </div>
       </div>
       <div class="footer-col">
         <h4>Shop</h4>
         <ul>
-          <li><a href="/shop.html?category=bras">Bras</a></li>
-          <li><a href="/shop.html?category=panties">Panties</a></li>
-          <li><a href="/shop.html?category=plus-size">Plus Size</a></li>
-          <li><a href="/shop.html?category=night-suits">Night Suits</a></li>
-          <li><a href="/shop.html?category=honeymoon">Honeymoon Sets</a></li>
-          <li><a href="/shop.html?category=slippers">Slippers</a></li>
+          <li><a href="/shop?category=bras">Bras</a></li>
+          <li><a href="/shop?category=panties">Panties</a></li>
+          <li><a href="/shop?category=plus-size">Plus Size</a></li>
+          <li><a href="/shop?category=night-suits">Night Suits</a></li>
+          <li><a href="/shop?category=honeymoon">Honeymoon Sets</a></li>
+          <li><a href="/shop?category=slippers">Slippers</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Customer Care</h4>
         <ul>
-          <li><a href="/about.html">About Liora</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
-          <li><a href="/contact.html#track">Track Order</a></li>
+          <li><a href="/about">About Liora</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="/contact#track">Track Order</a></li>
           <li><a href="javascript:void(0)" onclick="openSizeGuide()">Size Guide</a></li>
-          <li><a href="/contact.html">Returns &amp; Exchanges</a></li>
+          <li><a href="/contact">Returns &amp; Exchanges</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Get In Touch</h4>
         <address>
-          Kathmandu, Nepal<br/>
-          +977 98XXXXXXXX<br/>
-          hello@liora.com.np<br/>
-          Sun–Fri, 10am – 6pm
+          ${addr}${phone ? `<br/>${phone}` : ""}${email ? `<br/><a href="mailto:${email}" style="color:inherit;">${email}</a>` : ""}${hours ? `<br/>${hours}` : ""}
         </address>
       </div>
     </div>
@@ -182,15 +186,28 @@ function initMobileNav() {
   panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", shut));
 }
 
+let _cachedSettings = null;
+
+async function fetchSiteSettings() {
+  if (_cachedSettings) return _cachedSettings;
+  try {
+    _cachedSettings = await LioraAPI.getSettings();
+  } catch (e) {
+    _cachedSettings = {};
+  }
+  return _cachedSettings;
+}
+
 /**
  * Render the shared header + footer into #site-header / #site-footer.
  * Call this once on each page, passing the active nav key.
  */
-function renderChrome(active) {
+async function renderChrome(active) {
   const headerEl = document.getElementById("site-header");
   const footerEl = document.getElementById("site-footer");
   if (headerEl) headerEl.innerHTML = headerHTML(active);
-  if (footerEl) footerEl.innerHTML = footerHTML();
+  const settings = await fetchSiteSettings();
+  if (footerEl) footerEl.innerHTML = footerHTML(settings);
   initMobileNav();
   updateCartBadge();
   const searchToggle = document.getElementById("searchToggle");
@@ -272,7 +289,7 @@ function productCardHTML(product) {
   return `
   <div class="product-card">
     <div class="product-thumb">
-      <a href="/product.html?id=${id}">
+      <a href="/product?id=${id}">
         <img src="${productImageUrl(images && images[0])}" alt="${name}" loading="lazy" />
       </a>
       ${badge ? `<span class="product-badge ${badgeClass}">${badge}</span>` : ""}
@@ -285,7 +302,7 @@ function productCardHTML(product) {
     </div>
     <div class="product-info">
       <p class="product-category">${categoryLabel(category)}</p>
-      <h3><a href="/product.html?id=${id}">${name}</a></h3>
+      <h3><a href="/product?id=${id}">${name}</a></h3>
       <div class="product-price">
         <span class="price">${formatPrice(price)}</span>
         ${originalPrice ? `<span class="price-old">${formatPrice(originalPrice)}</span>` : ""}
@@ -404,12 +421,12 @@ function initSearchModal() {
       <input type="search" class="search-modal-input" id="searchModalInput"
         placeholder="Search bras, night suits, honeymoon sets…" autocomplete="off" />
       <div class="search-chips">
-        <a href="/shop.html?category=bras" class="search-chip">Bras</a>
-        <a href="/shop.html?category=panties" class="search-chip">Panties</a>
-        <a href="/shop.html?category=plus-size" class="search-chip">Plus Size</a>
-        <a href="/shop.html?category=night-suits" class="search-chip">Night Suits</a>
-        <a href="/shop.html?category=honeymoon" class="search-chip">Honeymoon Sets</a>
-        <a href="/shop.html?category=slippers" class="search-chip">Slippers</a>
+        <a href="/shop?category=bras" class="search-chip">Bras</a>
+        <a href="/shop?category=panties" class="search-chip">Panties</a>
+        <a href="/shop?category=plus-size" class="search-chip">Plus Size</a>
+        <a href="/shop?category=night-suits" class="search-chip">Night Suits</a>
+        <a href="/shop?category=honeymoon" class="search-chip">Honeymoon Sets</a>
+        <a href="/shop?category=slippers" class="search-chip">Slippers</a>
       </div>
     </div>`;
   document.body.appendChild(modal);
@@ -419,7 +436,7 @@ function initSearchModal() {
   document.getElementById("searchModalInput").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const q = e.target.value.trim();
-      if (q) window.location.href = `/shop.html?search=${encodeURIComponent(q)}`;
+      if (q) window.location.href = `/shop?search=${encodeURIComponent(q)}`;
     }
   });
 }

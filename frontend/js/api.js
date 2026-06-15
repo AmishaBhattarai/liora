@@ -108,6 +108,14 @@ const LioraAPI = {
     if (!res.ok) throw new Error(data.error || "Upload failed");
     return data;
   },
+
+  // ---- Settings ----
+  getSettings() {
+    return apiRequest("/settings");
+  },
+  adminUpdateSettings(payload) {
+    return apiRequest("/settings", { method: "PUT", body: payload, auth: true });
+  },
 };
 
 /**

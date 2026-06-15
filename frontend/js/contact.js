@@ -86,7 +86,7 @@ function initTrackOrder() {
   const btn = document.getElementById("trackOrderBtn");
   if (!input || !btn) return;
 
-  // If arriving via /contact.html#track?order=..., or just #track, focus the input
+  // If arriving via /contact#track?order=..., or just #track, focus the input
   if (window.location.hash === "#track") {
     input.focus();
   }
@@ -116,7 +116,26 @@ function initTrackOrder() {
   });
 }
 
+async function initContactInfo() {
+  try {
+    const s = await LioraAPI.getSettings();
+    if (s.address) document.getElementById("contactAddress").textContent = s.address;
+    if (s.phone) document.getElementById("contactPhone").textContent = `+977 ${s.phone}`;
+    if (s.email) {
+      const el = document.getElementById("contactEmail");
+      el.innerHTML = `<a href="mailto:${s.email}">${s.email}</a>`;
+    }
+    if (s.hours) document.getElementById("contactHours").textContent = s.hours;
+    if (s.facebook) document.getElementById("contactFacebook").href = s.facebook;
+    if (s.instagram) document.getElementById("contactInstagram").href = s.instagram;
+    if (s.tiktok) document.getElementById("contactTiktok").href = s.tiktok;
+  } catch (e) {
+    // keep HTML defaults on error
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initContactForm();
   initTrackOrder();
+  initContactInfo();
 });

@@ -209,7 +209,7 @@ function wireProductDetailEvents(product, images) {
 
   buyBtn.addEventListener("click", () => {
     addCurrentToCart();
-    window.location.href = "/checkout.html";
+    window.location.href = "/checkout";
   });
 
   // Wishlist toggle
@@ -261,7 +261,7 @@ async function initProductDetail() {
   const container = document.getElementById("productDetail");
 
   if (!id) {
-    container.innerHTML = `<div class="empty-state"><h3>Product not found</h3><p>This product may have been removed. <a href="/shop.html">Browse the shop</a> instead.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><h3>Product not found</h3><p>This product may have been removed. <a href="/shop">Browse the shop</a> instead.</p></div>`;
     return;
   }
 
@@ -270,7 +270,7 @@ async function initProductDetail() {
     renderProductDetail(product);
     renderRelatedProducts(product);
   } catch (err) {
-    container.innerHTML = `<div class="empty-state"><h3>Product not found</h3><p>This product may have been removed. <a href="/shop.html">Browse the shop</a> instead.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><h3>Product not found</h3><p>This product may have been removed. <a href="/shop">Browse the shop</a> instead.</p></div>`;
   }
 }
 

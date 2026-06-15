@@ -20,7 +20,7 @@ function emptyCartHTML() {
     <div class="curve-frame">${ICONS.cart}</div>
     <h3>Your cart is empty</h3>
     <p style="margin-bottom: 24px;">Looks like you haven't added anything yet. Explore the collection to find your perfect fit.</p>
-    <a href="/shop.html" class="btn btn-primary">Continue Shopping</a>
+    <a href="/shop" class="btn btn-primary">Continue Shopping</a>
   </div>`;
 }
 
@@ -33,7 +33,7 @@ function cartRowHTML(item, index) {
   <div class="cart-row" data-index="${index}">
     <img src="${productImageUrl(item.image)}" alt="${item.name}" />
     <div>
-      <p class="cart-item-name"><a href="/product.html?id=${item.productId}">${item.name}</a></p>
+      <p class="cart-item-name"><a href="/product?id=${item.productId}">${item.name}</a></p>
       <p class="cart-item-meta">${metaParts.join(" • ")}</p>
     </div>
     <span class="cart-item-price">${formatPrice(item.price)}</span>
@@ -83,7 +83,7 @@ function cartSummaryHTML(cart) {
         : `Add ${formatPrice(FREE_DELIVERY_THRESHOLD - subtotal)} more for free delivery.`
     }</p>
 
-    <a href="/checkout.html" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Proceed to Checkout</a>
+    <a href="/checkout" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Proceed to Checkout</a>
   </div>`;
 }
 

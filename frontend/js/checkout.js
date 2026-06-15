@@ -123,7 +123,7 @@ async function handleCheckoutSubmit(e) {
   try {
     const order = await LioraAPI.placeOrder(payload);
     clearCart();
-    window.location.href = `/order-success.html?order=${encodeURIComponent(order.orderNumber)}`;
+    window.location.href = `/order-success?order=${encodeURIComponent(order.orderNumber)}`;
   } catch (err) {
     showToast(err.message || "Something went wrong. Please try again.");
     btn.disabled = false;
@@ -145,7 +145,7 @@ function initCheckout() {
         <div class="curve-frame">${ICONS.cart}</div>
         <h3>Your cart is empty</h3>
         <p style="margin-bottom: 24px;">Add a few items to your cart before checking out.</p>
-        <a href="/shop.html" class="btn btn-primary">Continue Shopping</a>`;
+        <a href="/shop" class="btn btn-primary">Continue Shopping</a>`;
       content.prepend(notice);
     }
     return;
