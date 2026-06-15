@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Liora</title>
+  <link rel="icon" type="image/png" href="/images/brand/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="admin-topbar">
+    <div class="container">
+      <a href="/admin/dashboard.html" class="admin-brand">
+        <img src="/images/brand/logo-icon-256.png" alt="Liora emblem" />
+        <span>LIORA Admin</span>
+      </a>
+      <div class="admin-topbar-actions">
+        <a href="/" target="_blank">View Storefront</a>
+        <button id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="admin-main">
+    <div class="container">
+
+      <div class="admin-header-row">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h2 id="dashboardTitle">Products</h2>
+        </div>
+        <button class="btn btn-primary" id="addProductBtn">Add Product</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products">Products</button>
+        <button class="admin-tab" data-tab="orders">Orders</button>
+      </div>
+
+      <!-- ---- Products panel ---- -->
+      <section class="admin-panel active" id="productsPanel">
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Badge</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr class="admin-empty-row"><td colspan="8">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ---- Orders panel ---- -->
+      <section class="admin-panel" id="ordersPanel">
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr class="admin-empty-row"><td colspan="7">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= PRODUCT MODAL ================= -->
+  <div class="admin-modal-backdrop hidden" id="productModalBackdrop">
+    <div class="admin-modal">
+      <h3 id="productModalTitle">Add Product</h3>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="productName">Name</label>
+            <input type="text" id="productName" required />
+          </div>
+
+          <div class="form-field">
+            <label for="productCategory">Category</label>
+            <select id="productCategory" required>
+              <option value="bras">Bras</option>
+              <option value="panties">Panties</option>
+              <option value="plus-size">Plus Size</option>
+              <option value="night-suits">Night Suits</option>
+              <option value="honeymoon">Honeymoon Sets</option>
+              <option value="slippers">Slippers</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="productBadge">Badge</label>
+            <select id="productBadge">
+              <option value="">None</option>
+              <option value="Bestseller">Bestseller</option>
+              <option value="New">New</option>
+              <option value="Plus Size Friendly">Plus Size Friendly</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="productPrice">Price (Rs)</label>
+            <input type="number" id="productPrice" min="0" step="1" required />
+          </div>
+
+          <div class="form-field">
+            <label for="productOriginalPrice">Original Price (Rs) <span style="text-transform:none;font-weight:400;">(optional)</span></label>
+            <input type="number" id="productOriginalPrice" min="0" step="1" />
+          </div>
+
+          <div class="form-field">
+            <label for="productStock">Stock</label>
+            <input type="number" id="productStock" min="0" step="1" required />
+          </div>
+
+          <div class="form-field">
+            <label for="productRating">Rating (0–5)</label>
+            <input type="number" id="productRating" min="0" max="5" step="0.1" />
+          </div>
+
+          <div class="form-field">
+            <label for="productReviews">Review Count</label>
+            <input type="number" id="productReviews" min="0" step="1" />
+          </div>
+
+          <div class="form-field">
+            <label for="productSizes">Sizes <span style="text-transform:none;font-weight:400;">(comma-separated)</span></label>
+            <input type="text" id="productSizes" placeholder="34B, 36B, 36C, 38B" />
+          </div>
+
+          <div class="form-field">
+            <label for="productColors">Colors <span style="text-transform:none;font-weight:400;">(comma-separated)</span></label>
+            <input type="text" id="productColors" placeholder="Navy, Beige, Black" />
+          </div>
+
+          <div class="form-field full">
+            <label for="productShortDesc">Short Description</label>
+            <input type="text" id="productShortDesc" />
+          </div>
+
+          <div class="form-field full">
+            <label for="productDesc">Full Description</label>
+            <textarea id="productDesc" rows="3"></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label>Product Image</label>
+            <div class="image-upload-row">
+              <img id="productImagePreview" src="/images/products/hero-cover.svg" alt="Preview" />
+              <input type="file" id="productImageFile" accept=".jpg,.jpeg,.png,.webp,.gif,.svg" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelProductBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

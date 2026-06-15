@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All — Liora</title>
+  <meta name="description" content="Shop bras, panties, plus-size essentials, night suits, honeymoon sets and slippers from Liora — delivered all over Nepal." />
+  <link rel="icon" type="image/png" href="/images/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital@1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="shop">
+
+  <header id="site-header" class="site-header"></header>
+
+  <!-- ================= PAGE HEADER ================= -->
+  <section class="page-header">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a> / Shop</p>
+      <p class="eyebrow">The Collection</p>
+      <h1 id="shopTitle">Shop All</h1>
+      <p id="shopSubtitle">Thoughtfully designed essentials for every body, every occasion — delivered all over Nepal.</p>
+    </div>
+  </section>
+
+  <!-- ================= SHOP ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="shop-layout">
+
+        <!-- Filters -->
+        <aside class="filters-panel">
+          <h4>Filters</h4>
+
+          <div class="filter-group">
+            <h4 style="border:none;padding:0;margin-bottom:10px;font-size:0.95rem;">Category</h4>
+            <div id="categoryFilters"><!-- injected by products.js --></div>
+          </div>
+
+          <div class="filter-group">
+            <h4 style="border:none;padding:0;margin-bottom:10px;font-size:0.95rem;">Price Range (Rs)</h4>
+            <div class="price-inputs">
+              <input type="number" id="minPrice" placeholder="Min" min="0" step="50" />
+              <span>–</span>
+              <input type="number" id="maxPrice" placeholder="Max" min="0" step="50" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 style="border:none;padding:0;margin-bottom:10px;font-size:0.95rem;">Highlights</h4>
+            <label>
+              <input type="checkbox" name="badge" value="Bestseller" />
+              <span>Bestseller</span>
+            </label>
+            <label>
+              <input type="checkbox" name="badge" value="New" />
+              <span>New Arrivals</span>
+            </label>
+            <label>
+              <input type="checkbox" name="badge" value="Plus Size Friendly" />
+              <span>Plus Size Friendly</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <button class="btn btn-outline" id="clearFilters" style="width:100%;">Clear Filters</button>
+          </div>
+        </aside>
+
+        <!-- Product listing -->
+        <div>
+          <div class="search-bar">
+            <input type="search" id="searchInput" placeholder="Search products (e.g. lace bra, night suit)..." />
+          </div>
+
+          <div class="shop-toolbar">
+            <p class="result-count" id="resultCount">Loading products...</p>
+            <select id="sortSelect">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            <!-- injected by products.js -->
+          </div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or search terms.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

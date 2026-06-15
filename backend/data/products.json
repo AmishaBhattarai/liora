@@ -1,0 +1,689 @@
+[
+  {
+    "id": 1,
+    "name": "Liora Lace Comfort Bra",
+    "category": "bras",
+    "price": 1450,
+    "originalPrice": 1750,
+    "shortDescription": "Soft lace everyday bra with breathable cotton lining",
+    "description": "A breathable, non-padded lace bra designed for all-day comfort. Soft-touch cotton lining sits against the skin while the delicate lace overlay adds an elegant finish. Adjustable straps and a smooth back closure give a secure, customised fit.",
+    "sizes": [
+      "34B",
+      "36B",
+      "36C",
+      "38B",
+      "38C",
+      "38D",
+      "40C",
+      "40D"
+    ],
+    "colors": [
+      "Navy",
+      "Beige",
+      "Black"
+    ],
+    "images": [
+      "bra-1.svg"
+    ],
+    "stock": 42,
+    "badge": "Bestseller",
+    "rating": 4.6,
+    "reviews": 38
+  },
+  {
+    "id": 2,
+    "name": "Liora Everyday T-Shirt Bra",
+    "category": "bras",
+    "price": 1200,
+    "originalPrice": null,
+    "shortDescription": "Seamless, moulded cups for a smooth look under any outfit",
+    "description": "Moulded, seamless cups that disappear under fitted tops and t-shirts. Wide, cushioned straps and a wide underband give gentle support without digging in. A wardrobe essential for everyday wear.",
+    "sizes": [
+      "32B",
+      "34B",
+      "34C",
+      "36B",
+      "36C",
+      "36D",
+      "38C",
+      "38D",
+      "40D"
+    ],
+    "colors": [
+      "Beige",
+      "Black",
+      "Sage Green"
+    ],
+    "images": [
+      "bra-2.svg"
+    ],
+    "stock": 59,
+    "badge": "New",
+    "rating": 4.4,
+    "reviews": 21
+  },
+  {
+    "id": 3,
+    "name": "Liora Wireless Bralette",
+    "category": "bras",
+    "price": 950,
+    "originalPrice": 1100,
+    "shortDescription": "Wire-free everyday bralette with stretch lace trim",
+    "description": "A wire-free bralette built on a soft stretch base with a delicate lace trim along the neckline. Perfect for lounging, layering or light daily wear when you want comfort without compromising on style.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Blush",
+      "Navy",
+      "Black"
+    ],
+    "images": [
+      "bra-3.svg"
+    ],
+    "stock": 55,
+    "badge": null,
+    "rating": 4.5,
+    "reviews": 29
+  },
+  {
+    "id": 4,
+    "name": "Liora Full Coverage Support Bra",
+    "category": "bras",
+    "price": 1650,
+    "originalPrice": 1950,
+    "shortDescription": "Extra support full-coverage bra, designed for fuller busts",
+    "description": "Engineered for fuller busts, this full-coverage bra features wider straps, a firmer band and reinforced side panels for all-day support without sacrificing comfort. The smooth cups sit flat under clothing.",
+    "sizes": [
+      "38C",
+      "38D",
+      "40D",
+      "40DD",
+      "42D",
+      "42DD",
+      "44D",
+      "44DD"
+    ],
+    "colors": [
+      "Navy",
+      "Black",
+      "Beige"
+    ],
+    "images": [
+      "bra-4.svg"
+    ],
+    "stock": 34,
+    "badge": "Plus Size Friendly",
+    "rating": 4.7,
+    "reviews": 45
+  },
+  {
+    "id": 5,
+    "name": "Liora Lace Hipster Panty (Pack of 3)",
+    "category": "panties",
+    "price": 1100,
+    "originalPrice": 1350,
+    "shortDescription": "Set of 3 soft lace hipster panties in everyday shades",
+    "description": "A pack of three hipster-cut panties in soft, breathable fabric with a lace front panel. Tagless waistband for a comfortable fit all day long. Comes in three versatile everyday shades.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Mixed Pack"
+    ],
+    "images": [
+      "panty-1.svg"
+    ],
+    "stock": 70,
+    "badge": "Bestseller",
+    "rating": 4.6,
+    "reviews": 52
+  },
+  {
+    "id": 6,
+    "name": "Liora Cotton Bikini Panty (Pack of 5)",
+    "category": "panties",
+    "price": 950,
+    "originalPrice": null,
+    "shortDescription": "Everyday cotton bikini briefs, breathable and soft",
+    "description": "Soft, breathable cotton bikini briefs designed for everyday comfort. The pack of five covers all your weekly basics with a relaxed, no-fuss fit and a soft elastic waistband.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Mixed Pack"
+    ],
+    "images": [
+      "panty-2.svg"
+    ],
+    "stock": 80,
+    "badge": null,
+    "rating": 4.3,
+    "reviews": 33
+  },
+  {
+    "id": 7,
+    "name": "Liora Seamless Invisible Brief",
+    "category": "panties",
+    "price": 550,
+    "originalPrice": 650,
+    "shortDescription": "Laser-cut seamless brief, invisible under fitted clothing",
+    "description": "Laser-cut edges mean zero visible lines under your most fitted outfits. The lightweight, stretch fabric moves with you and stays comfortable for all-day wear.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Nude",
+      "Black"
+    ],
+    "images": [
+      "panty-3.svg"
+    ],
+    "stock": 65,
+    "badge": "New",
+    "rating": 4.5,
+    "reviews": 18
+  },
+  {
+    "id": 8,
+    "name": "Liora High-Waist Tummy Control Panty",
+    "category": "panties",
+    "price": 750,
+    "originalPrice": 900,
+    "shortDescription": "High-waist shaping brief with gentle tummy control",
+    "description": "A high-waist brief with a light shaping panel that smooths and supports through the tummy and waist. Soft, flexible fabric ensures the support never feels restrictive.",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Black",
+      "Beige",
+      "Navy"
+    ],
+    "images": [
+      "panty-4.svg"
+    ],
+    "stock": 48,
+    "badge": "Plus Size Friendly",
+    "rating": 4.7,
+    "reviews": 40
+  },
+  {
+    "id": 9,
+    "name": "Liora Curve Comfort Bra & Panty Set",
+    "category": "plus-size",
+    "price": 2200,
+    "originalPrice": 2600,
+    "shortDescription": "Matching full-support bra & high-waist panty set for fuller figures",
+    "description": "A matching set designed specifically for fuller figures: a full-support bra with wide straps and a reinforced band, paired with a high-waist panty for a smooth, supported silhouette. Soft lace detailing keeps it feeling luxurious.",
+    "sizes": [
+      "40D",
+      "42D",
+      "42DD",
+      "44D",
+      "44DD",
+      "46D",
+      "46G",
+      "48H"
+    ],
+    "colors": [
+      "Navy",
+      "Maroon",
+      "Black"
+    ],
+    "images": [
+      "plus-1.svg"
+    ],
+    "stock": 28,
+    "badge": "Bestseller",
+    "rating": 4.8,
+    "reviews": 61
+  },
+  {
+    "id": 10,
+    "name": "Liora Full Figure Wireless Bra",
+    "category": "plus-size",
+    "price": 1750,
+    "originalPrice": null,
+    "shortDescription": "Wire-free full-figure bra with side support panels",
+    "description": "A wire-free bra built for fuller figures with structured side panels for added support, wide cushioned straps and a soft, breathable cup that moves with you all day.",
+    "sizes": [
+      "42C",
+      "42D",
+      "44D",
+      "44DD",
+      "46D",
+      "46G",
+      "48G",
+      "50H",
+      "50J"
+    ],
+    "colors": [
+      "Beige",
+      "Black",
+      "Sage Green"
+    ],
+    "images": [
+      "plus-2.svg"
+    ],
+    "stock": 31,
+    "badge": "Plus Size Friendly",
+    "rating": 4.6,
+    "reviews": 27
+  },
+  {
+    "id": 11,
+    "name": "Liora Plus Size High-Waist Brief Pack (3)",
+    "category": "plus-size",
+    "price": 1350,
+    "originalPrice": 1600,
+    "shortDescription": "Set of 3 high-waist briefs cut for plus-size comfort",
+    "description": "Three high-waist briefs cut generously through the hip and seat for a comfortable, non-digging fit. Soft elastic, breathable fabric and a flattering silhouette under any outfit.",
+    "sizes": [
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL",
+      "5XL"
+    ],
+    "colors": [
+      "Mixed Pack"
+    ],
+    "images": [
+      "plus-3.svg"
+    ],
+    "stock": 38,
+    "badge": null,
+    "rating": 4.5,
+    "reviews": 22
+  },
+  {
+    "id": 12,
+    "name": "Liora Curve Lace Bralette Set",
+    "category": "plus-size",
+    "price": 1950,
+    "originalPrice": 2300,
+    "shortDescription": "Wire-free lace bralette & panty set for fuller busts",
+    "description": "A wire-free bralette and matching panty set in soft stretch lace, designed with a wider band and supportive understitching to flatter fuller busts without underwires.",
+    "sizes": [
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Maroon",
+      "Navy",
+      "Black"
+    ],
+    "images": [
+      "plus-4.svg"
+    ],
+    "stock": 24,
+    "badge": "New",
+    "rating": 4.7,
+    "reviews": 19
+  },
+  {
+    "id": 13,
+    "name": "Liora Satin Night Dress",
+    "category": "night-suits",
+    "price": 2400,
+    "originalPrice": 2800,
+    "shortDescription": "Silky satin slip dress with adjustable straps",
+    "description": "A cool, silky satin slip dress with a relaxed fit and adjustable straps. The lightweight fabric drapes beautifully and feels luxurious against the skin, perfect for warm nights or lounging at home.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Navy",
+      "Maroon",
+      "Sage Green"
+    ],
+    "images": [
+      "night-1.svg"
+    ],
+    "stock": 33,
+    "badge": "Bestseller",
+    "rating": 4.6,
+    "reviews": 35
+  },
+  {
+    "id": 14,
+    "name": "Liora Cotton Pajama Set",
+    "category": "night-suits",
+    "price": 1800,
+    "originalPrice": null,
+    "shortDescription": "Soft cotton top & pyjama trouser set for everyday comfort",
+    "description": "A breathable, 100% cotton top and trouser set designed for everyday comfort at home. Relaxed fit, soft drawstring waist and a roomy top make this an easy go-to for cosy evenings.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Sage Green",
+      "Beige",
+      "Powder Blue"
+    ],
+    "images": [
+      "night-2.svg"
+    ],
+    "stock": 50,
+    "badge": null,
+    "rating": 4.4,
+    "reviews": 26
+  },
+  {
+    "id": 15,
+    "name": "Liora Floral Print Nightgown",
+    "category": "night-suits",
+    "price": 1650,
+    "originalPrice": 1900,
+    "shortDescription": "Flowy floral nightgown with a relaxed, breathable fit",
+    "description": "A flowing, floral-print nightgown in lightweight, breathable fabric. The relaxed fit and soft fabric make it ideal for warm nights, with a feminine touch that feels special even at home.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Floral Navy",
+      "Floral Green"
+    ],
+    "images": [
+      "night-3.svg"
+    ],
+    "stock": 40,
+    "badge": "New",
+    "rating": 4.5,
+    "reviews": 17
+  },
+  {
+    "id": 16,
+    "name": "Liora Robe & Shorts Lounge Set",
+    "category": "night-suits",
+    "price": 2100,
+    "originalPrice": 2450,
+    "shortDescription": "Soft robe and matching shorts for relaxed evenings",
+    "description": "A soft, lightweight robe paired with matching shorts, designed for relaxed evenings at home. The robe ties at the waist and layers easily over your favourite camisole.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Beige",
+      "Navy",
+      "Sage Green"
+    ],
+    "images": [
+      "night-4.svg"
+    ],
+    "stock": 27,
+    "badge": null,
+    "rating": 4.4,
+    "reviews": 14
+  },
+  {
+    "id": 17,
+    "name": "Liora Bridal Lace Honeymoon Set",
+    "category": "honeymoon",
+    "price": 3500,
+    "originalPrice": 4200,
+    "shortDescription": "Delicate lace bridal set with matching robe",
+    "description": "A delicate, all-over lace set designed for your most special nights, complete with a matching sheer robe. Soft adjustable straps and a flattering silhouette make this a cherished piece for your trousseau.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Maroon",
+      "Navy"
+    ],
+    "images": [
+      "honeymoon-1.svg"
+    ],
+    "stock": 18,
+    "badge": "Bestseller",
+    "rating": 4.9,
+    "reviews": 48
+  },
+  {
+    "id": 18,
+    "name": "Liora Satin Romance Robe",
+    "category": "honeymoon",
+    "price": 2800,
+    "originalPrice": null,
+    "shortDescription": "Long satin robe with soft lace trim and tie waist",
+    "description": "A long, flowing satin robe finished with soft lace trim along the neckline and sleeves. The tie waist creates a flattering shape, and the silky fabric feels indulgent against the skin.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Maroon",
+      "Navy",
+      "Blush"
+    ],
+    "images": [
+      "honeymoon-2.svg"
+    ],
+    "stock": 22,
+    "badge": "New",
+    "rating": 4.7,
+    "reviews": 23
+  },
+  {
+    "id": 19,
+    "name": "Liora Honeymoon Babydoll Dress",
+    "category": "honeymoon",
+    "price": 3200,
+    "originalPrice": 3700,
+    "shortDescription": "Soft mesh babydoll dress with lace bust detail",
+    "description": "A flowy babydoll dress in soft mesh with delicate lace detailing at the bust. Designed to move beautifully and feel as good as it looks, with a matching pair of briefs included.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "colors": [
+      "Black",
+      "Maroon",
+      "Ivory"
+    ],
+    "images": [
+      "honeymoon-3.svg"
+    ],
+    "stock": 20,
+    "badge": "Plus Size Friendly",
+    "rating": 4.8,
+    "reviews": 31
+  },
+  {
+    "id": 20,
+    "name": "Liora Couple Comfort Matching Set",
+    "category": "honeymoon",
+    "price": 2600,
+    "originalPrice": 3000,
+    "shortDescription": "Matching loungewear set for two, soft cotton-blend fabric",
+    "description": "A matching loungewear set designed to be shared, made from a soft cotton-blend fabric for everyday comfort with a special touch. A thoughtful pick for honeymoons, anniversaries or any cosy evening together.",
+    "sizes": [
+      "S/M",
+      "M/L",
+      "L/XL",
+      "XL/XXL"
+    ],
+    "colors": [
+      "Navy & Sage",
+      "Beige & Maroon"
+    ],
+    "images": [
+      "honeymoon-4.svg"
+    ],
+    "stock": 15,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 12
+  },
+  {
+    "id": 21,
+    "name": "Liora Fluffy Comfort Slippers",
+    "category": "slippers",
+    "price": 850,
+    "originalPrice": 1000,
+    "shortDescription": "Plush, fluffy slippers for cosy days at home",
+    "description": "Step into softness with these plush, fluffy slippers. A cushioned footbed and non-slip sole make them perfect for cosy mornings and lazy weekends at home.",
+    "sizes": [
+      "36-37",
+      "38-39",
+      "40-41",
+      "42-43"
+    ],
+    "colors": [
+      "Beige",
+      "Navy",
+      "Sage Green"
+    ],
+    "images": [
+      "slippers-1.svg"
+    ],
+    "stock": 45,
+    "badge": "Bestseller",
+    "rating": 4.5,
+    "reviews": 29
+  },
+  {
+    "id": 22,
+    "name": "Liora Memory Foam Slides",
+    "category": "slippers",
+    "price": 950,
+    "originalPrice": null,
+    "shortDescription": "Memory foam slides that mould to your feet",
+    "description": "Memory foam insoles mould to the shape of your feet for a custom, cushioned feel with every step. A durable, easy-to-clean sole makes these slides great for indoor or outdoor wear.",
+    "sizes": [
+      "36-37",
+      "38-39",
+      "40-41",
+      "42-43",
+      "44-45"
+    ],
+    "colors": [
+      "Black",
+      "Beige"
+    ],
+    "images": [
+      "slippers-2.svg"
+    ],
+    "stock": 50,
+    "badge": "New",
+    "rating": 4.4,
+    "reviews": 16
+  },
+  {
+    "id": 23,
+    "name": "Liora Cozy Winter Booties",
+    "category": "slippers",
+    "price": 1100,
+    "originalPrice": 1300,
+    "shortDescription": "Warm fleece-lined bootie slippers for winter",
+    "description": "Soft fleece lining and a warm, ankle-covering design make these bootie slippers ideal for chilly winter days. A flexible non-slip sole keeps you steady on any floor.",
+    "sizes": [
+      "36-37",
+      "38-39",
+      "40-41",
+      "42-43"
+    ],
+    "colors": [
+      "Maroon",
+      "Navy",
+      "Grey"
+    ],
+    "images": [
+      "slippers-3.svg"
+    ],
+    "stock": 35,
+    "badge": null,
+    "rating": 4.6,
+    "reviews": 21
+  },
+  {
+    "id": 24,
+    "name": "Liora Satin Bow Slippers",
+    "category": "slippers",
+    "price": 750,
+    "originalPrice": 900,
+    "shortDescription": "Elegant satin slippers with a delicate bow detail",
+    "description": "Lightweight satin slippers finished with a delicate bow, perfect for pairing with your favourite Liora nightwear. A soft cushioned sole keeps every step comfortable.",
+    "sizes": [
+      "36-37",
+      "38-39",
+      "40-41",
+      "42-43"
+    ],
+    "colors": [
+      "Blush",
+      "Navy",
+      "Ivory"
+    ],
+    "images": [
+      "slippers-4.svg"
+    ],
+    "stock": 40,
+    "badge": null,
+    "rating": 4.3,
+    "reviews": 9
+  }
+]

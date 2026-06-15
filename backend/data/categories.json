@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "bras",
+    "name": "Bras",
+    "tagline": "Everyday comfort to confident support",
+    "description": "Soft, supportive bras in sizes built for real bodies — from everyday basics to full-coverage support.",
+    "image": "bra-1.svg"
+  },
+  {
+    "slug": "panties",
+    "name": "Panties",
+    "tagline": "Soft basics, made to last",
+    "description": "Breathable cotton and lace panties for everyday comfort, available in sizes S to 4XL.",
+    "image": "panty-1.svg"
+  },
+  {
+    "slug": "plus-size",
+    "name": "Plus Size",
+    "tagline": "Luxury that fits every curve",
+    "description": "Thoughtfully designed bras, panties and sets for fuller figures — without compromising on comfort or style.",
+    "image": "plus-1.svg"
+  },
+  {
+    "slug": "night-suits",
+    "name": "Night Suits",
+    "tagline": "Comfort for every night",
+    "description": "Soft pajama sets, nightgowns and lounge sets for relaxed evenings at home.",
+    "image": "night-1.svg"
+  },
+  {
+    "slug": "honeymoon",
+    "name": "Honeymoon Sets",
+    "tagline": "For your most special nights",
+    "description": "Delicate lace sets, robes and matching pieces designed for honeymoons and anniversaries.",
+    "image": "honeymoon-1.svg"
+  },
+  {
+    "slug": "slippers",
+    "name": "Slippers",
+    "tagline": "Soft steps, every day",
+    "description": "Plush, comfortable slippers and slides to complete your at-home wardrobe.",
+    "image": "slippers-1.svg"
+  }
+]

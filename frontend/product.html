@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Product — Liora</title>
+  <meta name="description" content="Shop premium intimate apparel from Liora — Kathmandu, Nepal. Delivered all over Nepal." />
+  <link rel="icon" type="image/png" href="/images/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital@1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="shop">
+
+  <header id="site-header" class="site-header"></header>
+
+  <section class="section" style="padding-top:32px;">
+    <div class="container">
+      <p class="breadcrumb" id="breadcrumb" style="color: var(--muted);">
+        <a href="/">Home</a> / <a href="/shop.html">Shop</a> / <span id="breadcrumbProduct">Product</span>
+      </p>
+
+      <div id="productDetail" class="product-detail">
+        <!-- Loading skeletons -->
+        <div>
+          <div class="product-gallery-main skeleton" style="height: 480px;"></div>
+          <div class="product-gallery-thumbs">
+            <div class="skeleton" style="width:76px;height:76px;"></div>
+            <div class="skeleton" style="width:76px;height:76px;"></div>
+            <div class="skeleton" style="width:76px;height:76px;"></div>
+          </div>
+        </div>
+        <div class="product-main">
+          <div class="skeleton" style="height: 18px; width: 100px; margin-bottom: 12px;"></div>
+          <div class="skeleton" style="height: 36px; width: 80%; margin-bottom: 16px;"></div>
+          <div class="skeleton" style="height: 24px; width: 60%; margin-bottom: 24px;"></div>
+        </div>
+      </div>
+
+      <!-- ================= RELATED PRODUCTS ================= -->
+      <div class="related-section" id="relatedSection" style="display:none;">
+        <div class="section-head">
+          <p class="eyebrow">You may also like</p>
+          <h2>Related Styles</h2>
+        </div>
+        <div class="product-grid" id="relatedGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/product-detail.js"></script>
+</body>
+</html>
