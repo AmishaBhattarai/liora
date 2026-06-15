@@ -16,8 +16,8 @@ function renderUSPBand() {
     },
     {
       icon: ICONS.shield,
-      title: "Secure Payments",
-      text: "eSewa, Khalti, bank transfer & cash on delivery",
+      title: "Discreet Packaging",
+      text: "All orders shipped in plain, unmarked packaging",
     },
     {
       icon: ICONS.heart,
@@ -85,6 +85,24 @@ async function renderBestsellers() {
   }
 }
 
+async function renderNewArrivals() {
+  const el = document.getElementById("newArrivalsGrid");
+  if (!el) return;
+
+  try {
+    let products = await LioraAPI.getProducts({ badge: "New" });
+    products = products.slice(0, 4);
+    if (!products.length) {
+      document.getElementById("newArrivalsSection")?.remove();
+      return;
+    }
+    el.innerHTML = products.map((p) => productCardHTML(p)).join("");
+    wireQuickAddButtons(el, products);
+  } catch {
+    document.getElementById("newArrivalsSection")?.remove();
+  }
+}
+
 function initNewsletterForm() {
   const form = document.getElementById("newsletterForm");
   if (!form) return;
@@ -103,5 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderUSPBand();
   renderCategories();
   renderBestsellers();
+  renderNewArrivals();
   initNewsletterForm();
 });

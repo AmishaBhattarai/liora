@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": 1,
+    "orderNumber": "LIORA-2026-0001",
+    "createdAt": "2026-06-15T15:39:57.461Z",
+    "customer": {
+      "name": "Amisha Bhattarai",
+      "phone": "9841046591",
+      "email": "me.ameesha@gmail.com",
+      "address": "Dakshya's house",
+      "city": "kathmandu",
+      "area": "balabaas",
+      "notes": "ASAP"
+    },
+    "items": [
+      {
+        "productId": 5,
+        "name": "Liora Lace Hipster Panty (Pack of 3)",
+        "price": 1100,
+        "size": "S",
+        "color": "Mixed Pack",
+        "qty": 1,
+        "image": "panty-1.svg",
+        "lineTotal": 1100
+      },
+      {
+        "productId": 6,
+        "name": "Liora Cotton Bikini Panty (Pack of 5)",
+        "price": 950,
+        "size": "S",
+        "color": "Mixed Pack",
+        "qty": 1,
+        "image": "panty-2.svg",
+        "lineTotal": 950
+      }
+    ],
+    "paymentMethod": "esewa",
+    "deliveryArea": "kathmandu-valley",
+    "subtotal": 2050,
+    "deliveryFee": 100,
+    "total": 2150,
+    "status": "pending"
+  }
+]

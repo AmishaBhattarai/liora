@@ -39,7 +39,12 @@ function renderProductDetail(product) {
   const sizesHTML = product.sizes && product.sizes.length
     ? `
     <div class="option-group">
-      <label class="option-label">Size</label>
+      <label class="option-label">
+        Size
+        <button type="button" class="size-guide-link" onclick="openSizeGuide()">
+          ${ICONS.ruler} Size Guide
+        </button>
+      </label>
       <div class="option-pills" id="sizePills">
         ${product.sizes
           .map(
@@ -107,6 +112,9 @@ function renderProductDetail(product) {
         </div>
         <button class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
         <button class="btn btn-outline" id="buyNowBtn">Buy Now</button>
+        <button class="btn-icon wishlist-btn${isWishlisted(product.id) ? " active" : ""}" id="pdpWishlistBtn" aria-label="Save to wishlist" data-wl-id="${product.id}">
+          ${isWishlisted(product.id) ? ICONS.heartFilled : ICONS.heart}
+        </button>
       </div>
 
       ${stockNoteHTML(product.stock)}
@@ -203,6 +211,31 @@ function wireProductDetailEvents(product, images) {
     addCurrentToCart();
     window.location.href = "/checkout.html";
   });
+
+  // Wishlist toggle
+  const wlBtn = document.getElementById("pdpWishlistBtn");
+  if (wlBtn) {
+    wlBtn.addEventListener("click", () => {
+      const added = toggleWishlist(product.id);
+      wlBtn.classList.toggle("active", added);
+      wlBtn.innerHTML = added ? ICONS.heartFilled : ICONS.heart;
+      showToast(added ? "Saved to wishlist" : "Removed from wishlist");
+    });
+  }
+
+  // Sticky mobile CTA
+  const stickyCta = document.getElementById("stickyCta");
+  const stickyAddBtn = document.getElementById("stickyAddBtn");
+  if (stickyCta) {
+    document.getElementById("stickyName").textContent = product.name;
+    document.getElementById("stickyPrice").textContent = formatPrice(product.price);
+    stickyCta.style.display = "";
+    if (outOfStock) stickyAddBtn.disabled = true;
+    stickyAddBtn?.addEventListener("click", () => {
+      addCurrentToCart();
+      showToast(`${product.name} added to cart`);
+    });
+  }
 }
 
 async function renderRelatedProducts(product) {

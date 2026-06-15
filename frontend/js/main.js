@@ -29,6 +29,8 @@ const ICONS = {
   sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
   arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  heartFilled: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  ruler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>',
 };
 
 /**
@@ -85,6 +87,7 @@ function headerHTML(active) {
     </a>
     <div class="nav-links">${links}</div>
     <div class="nav-actions">
+      <button class="btn-icon" id="searchToggle" aria-label="Search">${ICONS.search}</button>
       <a href="/cart.html" class="btn-icon cart-link" aria-label="Cart">
         ${ICONS.cart}
         <span class="cart-count">0</span>
@@ -137,9 +140,9 @@ function footerHTML() {
         <ul>
           <li><a href="/about.html">About Liora</a></li>
           <li><a href="/contact.html">Contact Us</a></li>
-          <li><a href="/shop.html">Shop All</a></li>
-          <li><a href="/cart.html">Your Cart</a></li>
           <li><a href="/contact.html#track">Track Order</a></li>
+          <li><a href="javascript:void(0)" onclick="openSizeGuide()">Size Guide</a></li>
+          <li><a href="/contact.html">Returns &amp; Exchanges</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -190,6 +193,9 @@ function renderChrome(active) {
   if (footerEl) footerEl.innerHTML = footerHTML();
   initMobileNav();
   updateCartBadge();
+  const searchToggle = document.getElementById("searchToggle");
+  if (searchToggle) searchToggle.addEventListener("click", openSearchModal);
+  initAnnouncement();
 }
 
 /**
@@ -219,11 +225,49 @@ function categoryLabel(slug) {
     .join(" ");
 }
 
+const COLOR_HEX = {
+  black: "#1c1c1c", white: "#f5f5f5", navy: "#0A3472", beige: "#c8a87a",
+  pink: "#f4a0b0", red: "#c8394a", purple: "#7b4fa6", blue: "#2e5fa3",
+  green: "#3d7a4a", gold: "#c9a66b", maroon: "#800020", sage: "#537e5e",
+  blush: "#f4c0be", ivory: "#f8f4ea", grey: "#9e9e9e", gray: "#9e9e9e",
+  caramel: "#c07850", peach: "#ffcba4", lavender: "#c9a8e0", charcoal: "#3c3c3c",
+  champagne: "#e8d5b0", "dusty rose": "#c0848a", nude: "#d4a07a",
+};
+
+function colorDotHTML(colorName) {
+  const key = (colorName || "").toLowerCase();
+  const hex = COLOR_HEX[key] || "#ccc";
+  const light = ["white", "ivory", "beige", "champagne", "peach"].includes(key);
+  return `<span class="color-dot${light ? " light" : ""}" style="background:${hex}" title="${colorName}"></span>`;
+}
+
+const WISHLIST_KEY = "liora_wishlist";
+function getWishlist() {
+  try { return JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]"); } catch { return []; }
+}
+function isWishlisted(id) { return getWishlist().includes(Number(id)); }
+function toggleWishlist(id) {
+  id = Number(id);
+  let list = getWishlist();
+  if (list.includes(id)) { list = list.filter((x) => x !== id); }
+  else { list.push(id); }
+  localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
+  return list.includes(id);
+}
+
 function productCardHTML(product) {
-  const { id, name, category, price, originalPrice, images, badge, rating, reviews } = product;
+  const { id, name, category, price, originalPrice, images, badge, rating, reviews, colors } = product;
   let badgeClass = "";
   if (badge === "New") badgeClass = "badge-new";
   else if (badge === "Plus Size Friendly") badgeClass = "badge-plus";
+
+  const savings = originalPrice && originalPrice > price
+    ? Math.round((1 - price / originalPrice) * 100) : 0;
+
+  const swatchesHTML = colors && colors.length
+    ? `<div class="color-swatches">${colors.slice(0, 4).map(colorDotHTML).join("")}</div>` : "";
+
+  const wishlisted = isWishlisted(id);
 
   return `
   <div class="product-card">
@@ -232,6 +276,9 @@ function productCardHTML(product) {
         <img src="${productImageUrl(images && images[0])}" alt="${name}" loading="lazy" />
       </a>
       ${badge ? `<span class="product-badge ${badgeClass}">${badge}</span>` : ""}
+      <button class="wishlist-btn${wishlisted ? " active" : ""}" data-wl-id="${id}" aria-label="Save to wishlist">
+        ${wishlisted ? ICONS.heartFilled : ICONS.heart}
+      </button>
       <div class="product-quick-add">
         <button class="btn btn-primary btn-sm quick-add-btn" data-id="${id}">Quick Add</button>
       </div>
@@ -242,8 +289,10 @@ function productCardHTML(product) {
       <div class="product-price">
         <span class="price">${formatPrice(price)}</span>
         ${originalPrice ? `<span class="price-old">${formatPrice(originalPrice)}</span>` : ""}
+        ${savings ? `<span class="savings-pct">−${savings}%</span>` : ""}
       </div>
       ${renderStars(rating, reviews)}
+      ${swatchesHTML}
     </div>
   </div>`;
 }
@@ -274,9 +323,202 @@ function wireQuickAddButtons(container, products) {
       showToast(`${product.name} added to cart`);
     });
   });
+  wireWishlistButtons(container);
+}
+
+function wireWishlistButtons(container) {
+  container.querySelectorAll(".wishlist-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = Number(btn.dataset.wlId);
+      const added = toggleWishlist(id);
+      btn.classList.toggle("active", added);
+      btn.innerHTML = added ? ICONS.heartFilled : ICONS.heart;
+      showToast(added ? "Saved to wishlist" : "Removed from wishlist");
+    });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   const active = document.body.dataset.page || "";
   renderChrome(active);
+  initScrollReveal();
 });
+
+/* ---------- Scroll reveal ---------- */
+function initScrollReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!els.length || !window.IntersectionObserver) {
+    els.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  els.forEach((el) => obs.observe(el));
+}
+
+/* ---------- Announcement ticker ---------- */
+const TICKER_MSGS = [
+  '<strong>Free delivery</strong> on orders above Rs 5,000 &nbsp;·&nbsp; All 77 districts of Nepal',
+  'Inclusive sizing &nbsp;<strong>S&nbsp;to&nbsp;4XL</strong>&nbsp; — designed for every body',
+  'Pay with &nbsp;<strong>eSewa · Khalti · Bank Transfer · Cash on Delivery</strong>',
+  '<strong>Discreet packaging</strong> on every order — your privacy, always',
+];
+
+function initAnnouncement() {
+  const bar = document.querySelector(".announcement-bar");
+  if (!bar) return;
+  let current = 0;
+  bar.innerHTML = `<div class="ticker-wrapper">${TICKER_MSGS.map(
+    (msg, i) => `<span class="ticker-msg${i === 0 ? " active" : ""}">${msg}</span>`
+  ).join("")}</div>`;
+  setInterval(() => {
+    const msgs = bar.querySelectorAll(".ticker-msg");
+    msgs[current].classList.remove("active");
+    current = (current + 1) % msgs.length;
+    msgs[current].classList.add("active");
+  }, 3800);
+}
+
+/* ---------- Search modal ---------- */
+function initSearchModal() {
+  if (document.getElementById("searchModal")) return;
+  const modal = document.createElement("div");
+  modal.id = "searchModal";
+  modal.className = "search-modal";
+  modal.innerHTML = `
+    <div class="search-modal-box">
+      <div class="search-modal-head">
+        <h4>Search products</h4>
+        <button class="btn-icon" id="searchModalClose" aria-label="Close">${ICONS.close}</button>
+      </div>
+      <input type="search" class="search-modal-input" id="searchModalInput"
+        placeholder="Search bras, night suits, honeymoon sets…" autocomplete="off" />
+      <div class="search-chips">
+        <a href="/shop.html?category=bras" class="search-chip">Bras</a>
+        <a href="/shop.html?category=panties" class="search-chip">Panties</a>
+        <a href="/shop.html?category=plus-size" class="search-chip">Plus Size</a>
+        <a href="/shop.html?category=night-suits" class="search-chip">Night Suits</a>
+        <a href="/shop.html?category=honeymoon" class="search-chip">Honeymoon Sets</a>
+        <a href="/shop.html?category=slippers" class="search-chip">Slippers</a>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  document.getElementById("searchModalClose").addEventListener("click", closeSearchModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeSearchModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSearchModal(); });
+  document.getElementById("searchModalInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const q = e.target.value.trim();
+      if (q) window.location.href = `/shop.html?search=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+function openSearchModal() {
+  initSearchModal();
+  document.getElementById("searchModal").classList.add("open");
+  setTimeout(() => document.getElementById("searchModalInput")?.focus(), 80);
+}
+
+function closeSearchModal() {
+  document.getElementById("searchModal")?.classList.remove("open");
+}
+
+/* ---------- Size guide modal ---------- */
+const SIZE_GUIDE_DATA = {
+  bras: [
+    ["Band", "Under Bust (cm)", "Cup A (cm)", "Cup B (cm)", "Cup C (cm)", "Cup D (cm)"],
+    ["32", "68–72", "81–83", "83–85", "85–87", "87–89"],
+    ["34", "73–77", "86–88", "88–91", "91–93", "93–96"],
+    ["36", "78–82", "91–94", "94–97", "97–99", "99–102"],
+    ["38", "83–87", "97–99", "99–102", "102–104", "104–107"],
+    ["40", "88–92", "102–104", "104–107", "107–110", "110–113"],
+  ],
+  clothing: [
+    ["Size", "Bust (cm)", "Waist (cm)", "Hips (cm)"],
+    ["S", "80–85", "64–68", "88–92"],
+    ["M", "86–90", "69–73", "93–97"],
+    ["L", "91–96", "74–78", "98–102"],
+    ["XL", "97–102", "79–84", "103–108"],
+    ["2XL", "103–108", "85–90", "109–114"],
+    ["3XL", "109–114", "91–96", "115–120"],
+    ["4XL", "115–122", "97–104", "121–128"],
+  ],
+};
+
+function renderSizeTable(rows) {
+  const [header, ...body] = rows;
+  return `<table class="size-table">
+    <thead><tr>${header.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+    <tbody>${body.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>`;
+}
+
+function initSizeGuideModal() {
+  if (document.getElementById("sizeGuideModal")) return;
+  const modal = document.createElement("div");
+  modal.id = "sizeGuideModal";
+  modal.className = "size-guide-modal";
+  modal.innerHTML = `
+    <div class="size-guide-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+        <div>
+          <p class="eyebrow">Fit Guide</p>
+          <h3>Size Guide</h3>
+        </div>
+        <button class="btn-icon" id="sizeGuideClose" aria-label="Close">${ICONS.close}</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:4px;">
+        All measurements in centimetres. If between sizes, size up for comfort.
+      </p>
+      <div class="sg-tabs">
+        <button class="sg-tab active" data-tab="bras">Bras &amp; Plus Size</button>
+        <button class="sg-tab" data-tab="clothing">Clothing &amp; Nightwear</button>
+      </div>
+      <div class="sg-panel active" data-panel="bras">
+        ${renderSizeTable(SIZE_GUIDE_DATA.bras)}
+        <p class="size-guide-note">
+          <strong>Band:</strong> measure around your ribcage directly below your bust.
+          <strong>Cup:</strong> measure around the fullest part of your bust, then subtract the band measurement.
+        </p>
+      </div>
+      <div class="sg-panel" data-panel="clothing">
+        ${renderSizeTable(SIZE_GUIDE_DATA.clothing)}
+        <p class="size-guide-note">
+          <strong>Bust:</strong> fullest part of your chest. <strong>Waist:</strong> natural waistline.
+          <strong>Hips:</strong> fullest part of your hips.
+        </p>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  document.getElementById("sizeGuideClose").addEventListener("click", closeSizeGuide);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeSizeGuide(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSizeGuide(); });
+  modal.querySelectorAll(".sg-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      modal.querySelectorAll(".sg-tab").forEach((t) => t.classList.remove("active"));
+      modal.querySelectorAll(".sg-panel").forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      modal.querySelector(`[data-panel="${tab.dataset.tab}"]`).classList.add("active");
+    });
+  });
+}
+
+function openSizeGuide() {
+  initSizeGuideModal();
+  document.getElementById("sizeGuideModal").classList.add("open");
+}
+
+function closeSizeGuide() {
+  document.getElementById("sizeGuideModal")?.classList.remove("open");
+}
