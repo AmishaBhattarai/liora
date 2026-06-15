@@ -364,9 +364,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ---------- Scroll reveal ---------- */
 function initScrollReveal() {
-  const els = document.querySelectorAll(".reveal");
-  if (!els.length || !window.IntersectionObserver) {
-    els.forEach((el) => el.classList.add("visible"));
+  if (!window.IntersectionObserver) {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
     return;
   }
   const obs = new IntersectionObserver(
@@ -378,9 +377,9 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0, rootMargin: "0px 0px -40px 0px" }
   );
-  els.forEach((el) => obs.observe(el));
+  document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 }
 
 /* ---------- Announcement ticker ---------- */

@@ -62,8 +62,10 @@ async function renderCategories() {
       </a>`
       )
       .join("");
+    el.classList.add("visible");
   } catch (err) {
     el.innerHTML = `<p class="muted">Unable to load categories right now.</p>`;
+    el.classList.add("visible");
   }
 }
 
@@ -79,9 +81,11 @@ async function renderBestsellers() {
     products = products.slice(0, 8);
 
     el.innerHTML = products.map((p) => productCardHTML(p)).join("");
+    el.classList.add("visible");
     wireQuickAddButtons(el, products);
   } catch (err) {
     el.innerHTML = `<p class="muted">Unable to load products right now.</p>`;
+    el.classList.add("visible");
   }
 }
 
@@ -97,6 +101,7 @@ async function renderNewArrivals() {
       return;
     }
     el.innerHTML = products.map((p) => productCardHTML(p)).join("");
+    el.classList.add("visible");
     wireQuickAddButtons(el, products);
   } catch {
     document.getElementById("newArrivalsSection")?.remove();
